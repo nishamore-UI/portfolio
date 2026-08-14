@@ -1,7 +1,62 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nisha More | Python Backend Developer</title>
+
+    <meta name="description"
+      content="Nisha More is a Python Backend Developer based in Pune, India, specializing in Flask, PostgreSQL, REST APIs, and scalable backend applications.">
+    
+    <meta property="og:title" content="Nisha More | Python Backend Developer">
+
+    <meta property="og:description"
+        content="Python Backend Developer based in Pune, India, specializing in Flask, PostgreSQL, REST APIs, and scalable backend applications.">
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:url" content= "http://127.0.0.1:5000">
+
+    <meta property="og:image"
+      content="{{ url_for('static', filename='images/portfolio-preview.png', _external=True) }}">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title"
+        content="Nisha More | Python Backend Developer">
+
+    <meta name="twitter:description"
+        content="Python Backend Developer based in Pune, India, specializing in Flask, PostgreSQL, REST APIs, and scalable backend applications.">
+
+    <meta name="twitter:image"
+        content="{{ url_for('static', filename='images/portfolio-preview.png', _external=True) }}">
+
+        <!-- Structured Data / Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nisha More",
+        "jobTitle": "Python Backend Developer",
+        "url": "{{ request.url_root }}",
+        "sameAs": [
+        "https://github.com/nishamore-UI",
+        "https://www.linkedin.com/in/nisha-more-2991251a0"
+        ],
+        "knowsAbout": [
+            "Python",
+            "Flask",
+            "PostgreSQL",
+            "REST APIs",
+            "Backend Development",
+            "Web Development"
+        ]
+    }
+    </script>
+
+    <link rel="icon" type="image/png"
+        href="{{ url_for('static', filename='favicon.png') }}">
+
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,13 +69,20 @@
   
     <nav>
         <div class="container nav-container">
-            <h3 class="logo">Nisha More</h3>
+            <h3 class="logo">Nisha.</h3>
+
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
     </nav>
     
@@ -31,15 +93,17 @@
     
             <p class="hero-tag">BACKEND DEVELOPER</p>
     
-            <h1>Hi, I'm <span>Nisha More</span> 👋</h1>
-    
+            <h1>Hi, I'm <span>Nisha More</span></h1>
+            <p class="hero-location">
+            Based in Pune, India
+            </p>
+                
             <h2>
                 <span id="typing-text"></span>
             </h2>
     
             <p class="hero-description">
-                Passionate about creating clean APIs, structured backend systems,
-                and modern web applications.
+                Building scalable backend applications using Flask, PostgreSQL, REST APIs, and clean architecture.
             </p>
     
             <div class="hero-buttons">
@@ -63,12 +127,12 @@
 <section id="about" class="reveal">
     <div class="container">
     <h2>About Me</h2>
-    <p>
+
         <p>
             I am a passionate Python backend developer skilled in building scalable web applications, REST APIs, and structured database systems using Flask, SQLAlchemy, and modern backend technologies.
             I enjoy solving real-world problems through clean code, efficient backend architecture, and user-focused applications.
         </p>
-    </p>
+    
     </div>
 </section>
 
@@ -139,15 +203,47 @@
 
 <section id="projects" class="reveal">
     <div class="container">
+
         <h2>Projects</h2>
 
-        <div class="project-grid">
+        <div class="project-layout">
 
+            <!-- LEFT SIDE -->
             <div class="slider">
 
-                <img src="{{ url_for('static', filename='images/tp-dashboard.png') }}" class="slide active">
-                <img src="{{ url_for('static', filename='images/tp-course-wise-placement.png') }}" class="slide">
-                <img src="{{ url_for('static', filename='images/tp-students.png') }}" class="slide">
+                <div class="browser-frame">
+
+                    <div class="browser-top">
+
+                        <div class="browser-buttons">
+                            <span class="red"></span>
+                            <span class="yellow"></span>
+                            <span class="green"></span>
+                        </div>
+
+                        <div class="browser-address">
+                            https://tp-system.onrender.com
+                        </div>
+
+                    </div>
+
+                    <div class="slider-images">
+
+                        <img src="{{ url_for('static', filename='images/tp-dashboard.png') }}"
+                             class="slide active">
+
+                        <img src="{{ url_for('static', filename='images/tp-course-wise-placement.png') }}"
+                             class="slide">
+
+                        <img src="{{ url_for('static', filename='images/tp-students.png') }}"
+                             class="slide">
+
+                        <button class="prev">&#10094;</button>
+                        <button class="next">&#10095;</button>
+
+                    </div>
+
+                </div>
 
                 <div class="dots">
                     <span class="dot" onclick="goToSlide(0)"></span>
@@ -155,51 +251,57 @@
                     <span class="dot" onclick="goToSlide(2)"></span>
                 </div>
 
-                
             </div>
 
-            <div class="project-card">
-                
-                <h3>Training & Placement Management System</h3>
-            
-                <p>
-                    A full-stack web application built using Flask to manage student data and track placement status.
-                    Includes filtering, search, pagination, and CSV export features.
+            <!-- RIGHT SIDE -->
+            <div class="project-info">
+
+                <h3>Training & Placement<br>
+                    Management System
+                </h3>
+
+                <p class="project-description">
+                    A full-stack web application built with Flask and PostgreSQL to streamline student registration, placement tracking, and company management. Features secure authentication, REST APIs, advanced search, pagination, and CSV export.
                 </p>
-            
-                <p><strong>Tech Stack:</strong> Python, Flask, SQLAlchemy, Bootstrap</p>
 
-                <div class="api-section">
-
-                    <h4>REST APIs Included</h4>
-                
-                    <ul>
-                        <li>GET /api/students</li>
-                        <li>PUT /api/students</li>
-                        <li>DELETE /api/students</li>
-                    </ul>
-                
+                <div class="tech-stack">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>SQLAlchemy</span>
+                    <span>PostgreSQL</span>
+                    <span>RESTful API</span>
+                  
                 </div>
-            
-                <a href="https://tp-system-2.onrender.com" target="_blank" class="btn btn-success"></a>
-                    Live Demo
-                </a>
-            
 
-                <a href="https://github.com/nishamore-UI" target="_blank" class="btn btn-dark">
-                    GitHub
-                </a>
-                <p class="demo-text">
-                    Demo Login:<br>
-                    Username: admin<br>
-                    Password: admin123
-                </p>
-            
+                <div class="feature-list">
+                    <p><i class="fas fa-check-circle"></i> Secure Authentication</p>
+                    <p><i class="fas fa-check-circle"></i> Placement Tracking</p>
+                    <p><i class="fas fa-check-circle"></i> RESTful API for Student Records</p>
+                    <p><i class="fas fa-check-circle"></i> CSV Export & Advanced Search</p>
+                </div>
+
+                <div class="project-buttons">
+
+                    <a href="https://tp-system.onrender.com"
+                       target="_blank"
+                       class="btn btn-success">
+                        Live Demo
+                    </a>
+
+                    <a href="https://github.com/nishamore-UI"
+                       target="_blank"
+                       class="btn btn-dark">
+                        GitHub
+                    </a>
+
+                </div>
+
+                
+
             </div>
-
-        
 
         </div>
+
     </div>
 </section>
 
@@ -212,7 +314,7 @@
 
         <!-- Email -->
         <a href="mailto:nisha01.more@gmail.com" class="icon" title="Email">
-            <i class="fas fa-envelope"></i>
+            <i class="fas fa-envelope"></i> 
         </a>
     
         <!-- Phone -->
@@ -245,6 +347,8 @@
 <footer>
     <p>© 2026 Nisha More | Python Backend Developer</p>
 </footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>
