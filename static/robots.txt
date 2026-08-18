@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://portfolio-1-u0d5.onrender.com/sitemap.xml
